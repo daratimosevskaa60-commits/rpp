@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Q1 | Твоё безопасное пространство</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f2f0 0%, #fdeff2 100%);
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            color: #2e3b3b;
+            line-height: 1.45;
+            padding: 24px 20px;
+        }
+
+        /* нежная палитра: пудрово-розовый, лавандовый, кремовый */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(1px);
+            border-radius: 48px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 240, 235, 0.8);
+            overflow: hidden;
+            padding: 28px 32px 40px;
+        }
+
+        /* шапка */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            border-bottom: 2px solid #ffe2da;
+            padding-bottom: 20px;
+        }
+
+        .logo h1 {
+            font-size: 2.4rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(130deg, #c48b9b, #a97c8a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            color: #b28b8f;
+            margin-top: 6px;
+        }
+
+        .credit {
+            font-size: 0.9rem;
+            background: #fff0ed;
+            padding: 6px 14px;
+            border-radius: 60px;
+            color: #aa7a82;
+            font-weight: 500;
+        }
+
+        /* навигация вкладок */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #ffe0da;
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #7b5f64;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: #f8e1dc;
+            color: #ac6f7c;
+            box-shadow: 0 2px 6px rgba(172, 111, 124, 0.1);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #fff3ef;
+            color: #cc8b98;
+        }
+
+        /* контент табов */
+        .tab-content {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* карточки и текст */
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .card {
+            background: rgba(255, 248, 245, 0.9);
+            border-radius: 32px;
+            padding: 24px 28px;
+            box-shadow: 0 4px 14px rgba(160, 100, 100, 0.05);
+            border: 1px solid #ffede7;
+        }
+
+        .card h2 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #b4757f;
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: #c6838f;
+            margin: 16px 0 8px;
+        }
+
+        .warning-box {
+            background: #ffeae3;
+            border-left: 6px solid #e4a29f;
+            padding: 18px 20px;
+            border-radius: 28px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fffbf9;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid #ffd9d1;
+        }
+
+        th {
+            background: #fde7e2;
+            color: #a1717b;
+            font-weight: 600;
+        }
+
+        .btn-chat {
+            background: #d9bfb9;
+            color: #503c3f;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* Чат */
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .messages {
+            background: #fffaf7;
+            border-radius: 32px;
+            padding: 20px;
+            height: 320px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid #ffded5;
+        }
+
+        .message {
+            background: #ffffff;
+            padding: 12px 18px;
+            border-radius: 28px;
+            border-bottom-left-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            width: fit-content;
+            max-width: 85%;
+            word-break: break-word;
+        }
+
+        .message strong {
+            color: #b77984;
+        }
+
+        .message.system {
+            background: #f5e5e0;
+            font-style: italic;
+            color: #9c7279;
+            font-size: 0.85rem;
+            align-self: center;
+            max-width: 90%;
+        }
+
+        .message.warning {
+            background: #ffe0d4;
+            border-left: 4px solid #e9a28d;
+            color: #b15e5e;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            background: white;
+            border-radius: 60px;
+            padding: 6px 6px 6px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #ffe0d8;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            border: none;
+            padding: 12px 0;
+            font-size: 0.95rem;
+            background: transparent;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .chat-input-area button {
+            background: #e5cbc4;
+            border: none;
+            border-radius: 40px;
+            padding: 8px 24px;
+            font-weight: 600;
+            color: #4b3538;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .trigger-note {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #c99c99;
+            margin-top: 8px;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #c6a4a4;
+            border-top: 1px solid #ffe0da;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 20px 18px;
+            }
+            .card {
+                padding: 20px;
+            }
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <h1>Q1</h1>
+            <p>тихое место, где тебя слышат</p>
+        </div>
+        <div class="credit">
+            ✦ тимошевская дарья ✦
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="info">🧠 О РПП</button>
+        <button class="tab-btn" data-tab="health">🫀 Влияние на здоровье</button>
+        <button class="tab-btn" data-tab="chat">💬 Анонимный разговор</button>
+        <button class="tab-btn" data-tab="help">🌱 Куда обратиться</button>
+    </div>
+
+    <!-- Вкладка: психология и информация -->
+    <div id="info" class="tab-content active">
+        <div class="info-grid">
+            <div class="card">
+                <h2>Что такое расстройства пищевого поведения?</h2>
+                <p>РПП — это не просто «особое отношение к еде». Это серьёзные психические нарушения, в основе которых лежат искажённый образ тела, навязчивый контроль веса и попытка справиться с эмоциональной болью. Чаще всего РПП маскируются под «здоровый образ жизни» или «диету».</p>
+                <div class="warning-box">
+                    <strong>🔍 Психологические механизмы:</strong><br>
+                    • Низкая самоценность — «я стану ценным, только если похудею»<br>
+                    • Перфекционизм и жёсткие правила питания<br>
+                    • Дисморфофобия — вижу себя «толстым» даже при истощении<br>
+                    • Контроль над едой как замена ощущения хаоса в жизни
+                </div>
+                <h3>Основные виды РПП</h3>
+                <ul style="margin-left: 24px; list-style-type: circle;">
+                    <li><strong>Нервная анорексия</strong> — ограничение еды, страх набора веса, значительная потеря веса.</li>
+                    <li><strong>Нервная булимия</strong> — эпизоды переедания с последующим очищением (рвота, слабительные).</li>
+                    <li><strong>Компульсивное переедание</strong> — неконтролируемая тяга к еде без очищения, часто на фоне стыда.</li>
+                </ul>
+                <p style="margin-top: 14px;">💡 <em>Важно: РПП — не выбор, а болезнь, от которой можно и нужно лечиться. Ты не виноват(а).</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка вред здоровью -->
+    <div id="health" class="tab-content">
+        <div class="card">
+            <h2>Цена молчания: как РПП разрушает тело</h2>
+            <p>Расстройства пищевого поведения затрагивают все системы организма. Даже если внешние изменения незаметны, внутренние риски смертельны.</p>
+            <table>
+                <thead>
+                <tr><th>Система/Орган</th><th>Последствия</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>❤️ Сердечно-сосудистая</td><td>Брадикардия, аритмия, внезапная остановка сердца</td></tr>
+                    <tr><td>🦴 Костная ткань</td><td>Остеопороз, переломы от лёгких нагрузок</td></tr>
+                    <tr><td>🍃 Эндокринная</td><td>Аменорея, бесплодие, проблемы с щитовидной железой</td></tr>
+                    <tr><td>🧠 Головной мозг</td><td>Атрофия серого вещества, когнитивные нарушения</td></tr>
+                    <tr><td>🦷 ЖКТ / зубы</td><td>Эрозия эмали, разрывы пищевода, гастропарез</td></tr>
+                </tbody>
+            </table>
+            <div class="warning-box" style="margin-top: 20px;">
+                ⚠️ Статистика: анорексия — психическое расстройство с самым высоким уровнем смертности (до 10% случаев). Каждый пятый подросток имеет симптомы РПП.
+            </div>
+            <p>Осознание вреда — первый шаг к тому, чтобы попросить помощь. Восстановление возможно ❤️‍🩹</p>
+        </div>
+    </div>
+
+    <!-- Анонимный чат с блокировкой триггерных слов (РПП в любом регистре, к слову "ррп") -->
+    <div id="chat" class="tab-content">
+        <div class="chat-area">
+            <div class="messages" id="chatMessages">
+                <div class="message system">✨ Добро пожаловать в анонимное пространство Q1. Здесь нет осуждения, цифр веса и сравнений. Мы блокируем опасные слова, чтобы сохранить бережную атмосферу.</div>
+                <div class="message system">💬 Никнейм генерируется автоматически. В своих сообщениях избегай цифр, калорий, способов очищения. Будь добр(а) к себе и другим.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Напиши что-то... (анонимно)" autocomplete="off">
+                <button id="sendMsgBtn">Отправить</button>
+            </div>
+            <div class="trigger-note">
+                🛡️ Система автоматически заменяет или скрывает триггерные слова, связанные с прямой пропагандой РПП (вес, рвота, способы очищения и т.д.) 
+            </div>
+        </div>
+    </div>
+
+    <!-- вкладка помощи / ресурсы -->
+    <div id="help" class="tab-content">
+        <div class="card">
+            <h2>Где получить безопасную поддержку?</h2>
+            <p>Ты не один(а). Ниже — проверенные ресурсы, где можно говорить открыто.</p>
+            <ul style="margin: 20px 0 0 24px;">
+                <li>📞 <strong>Всероссийская линия помощи «Ты не одна»</strong> (психологическая помощь при РПП): 8-800-700-49-49</li>
+                <li>🌿 <strong>Центр поддержки «Возвращение»</strong> — бесплатные онлайн-группы для подростков.</li>
+                <li>📱 Чат-бот «Пойми себя» — анонимное общение с психологом (Telegram: @help_rpp_bot)</li>
+                <li>🏥 Детский телефон доверия: <strong>8-800-2000-122</strong> (круглосуточно, анонимно)</li>
+            </ul>
+            <div class="warning-box" style="margin-top: 24px;">
+                💙 Помни: обращение за помощью — это сила, а не слабость. Родители, школьные психологи и врачи могут помочь, если рассказать. На сайте Q1 ты можешь анонимно написать в чат, чтобы просто выговориться.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Q1 — пространство безопасности и надежды. Проект Тимошевской Дарьи. Никакой пропаганды РПП, только честная информация и поддержка.
+    </footer>
+</div>
+
+<script>
+    // --- БЛОКИРОВКА ТРИГГЕРНЫХ КЛЮЧЕВЫХ СЛОВ И ФРАЗ (адаптивно к слову "ррп" в любом регистре)
+    // Список опасных паттернов (основные триггеры: цифры, калории, рвота, очищение, вес и т.д. + прямые упоминания способов)
+    const triggerPatterns = [
+        /\b\d{2,3}\s*?(кг|килограмм|ккал|калорий|калории)\b/gi,
+        /\b(рвота|рвать|слабительное|клизма|голодание|пост|очищение|сбросить вес|скинуть вес|диета|детокс|чистка организма)\b/gi,
+        /\b(анорексия\s*способ|как\s*вызвать\s*рвоту|как\s*быстро\s*похудеть|пропускать\s*еду)\b/gi,
+        /\b(булимия\s*метод|очищение\s*после\s*еды|форум\s*ана)\b/gi,
+        /\b(вес\s*\d{2,3})|(\d{2,3}\s*вес)/gi,
+        /(thropy|thinpro)/gi  // некоторые условные шифры
+    ];
+
+    // Отдельно проверка на "ррп" (слово само по себе не запрещено, но если кто-то пишет пропагандистские вещи вместе с ним — фильтруем)
+    // Основная цель — заменять сообщения, содержащие опасные инструкции или цифры, предупреждением.
+    // Также блокируем сообщения, где в агрессивной форме упоминаются опасные практики.
+    
+    function containsTrigger(messageText) {
+        let lowerMsg = messageText.toLowerCase();
+        // прямой список опасных интенций
+        const dangerousKeywords = [
+            "как вызвать рвоту", "способ похудеть", "слабительное", "форум ана", "как голодать",
+            "скинуть 10 кг", "похудеть за неделю", "рвота после еды", "очищение кишечника",
+            "голодовка", "сбросить", "диета на воде", "калории", "ккал", "счёт калорий", "анорексия советы",
+            "как скрыть рпп", "proana", "thinpiration"
+        ];
+        for (let kw of dangerousKeywords) {
+            if (lowerMsg.includes(kw)) return true;
+        }
+        // проверим цифры с единицами веса/калорий
+        if (/\d{2,3}\s?(кг|ккал|кал|килограмм)/i.test(messageText)) return true;
+        // проверка по регулярным выражениям
+        for (let pattern of triggerPatterns) {
+            if (pattern.test(messageText)) return true;
+        }
+        // дополнительный фильтр на "вес" + число от 20 до 200
+        if (/(вес|weight)\s*[:]?\s*(\d{2,3})/i.test(messageText)) return true;
+        return false;
+    }
+    
+    function cleanMessageIfNeeded(rawMsg) {
+        if (containsTrigger(rawMsg)) {
+            return { blocked: true, cleanText: "⚠️ Ваше сообщение содержало потенциально триггерные или опасные формулировки. В Q1 мы избегаем обсуждения цифр веса, методов очищения или пропаганды РПП. Ты можешь переформулировать — поделиться чувствами, а не способами. Твоя безопасность важна." };
+        }
+        // дополнительная мягкая нормализация: заменяем отдельные вырванные цифры (число без контекста)
+        let cleaned = rawMsg.replace(/\b\d{3,}\b/g, '***'); // длинные цифры триггер
+        return { blocked: false, cleanText: cleaned };
+    }
+
+    // Генерация анонимного ника (животное + число)
+    function getAnonymousName() {
+        const animals = ['Лисенок', 'Котенок', 'Заяц', 'Мотылек', 'Ласточка', 'Мятный_ежик', 'Облачко', 'Звездочка'];
+        const idx = Math.floor(Math.random() * animals.length);
+        const num = Math.floor(Math.random() * 90) + 10;
+        return animals[idx] + num;
+    }
+
+    let currentNick = getAnonymousName();
+
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendMsgBtn');
+
+    function addMessageToChat(text, isSystem = false, isWarning = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message');
+        if (isSystem) msgDiv.classList.add('system');
+        if (isWarning) {
+            msgDiv.classList.add('warning');
+            msgDiv.classList.add('system'); // warning стиль
+        }
+        if (!isSystem) {
+            msgDiv.innerHTML = `<strong>${currentNick}:</strong> ${text}`;
+        } else {
+            msgDiv.innerText = text;
+        }
+        chatMessagesDiv.appendChild(msgDiv);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+
+    function handleSendMessage() {
+        let rawMsg = chatInput.value.trim();
+        if (rawMsg === "") return;
+
+        // проверка на триггеры
+        const check = cleanMessageIfNeeded(rawMsg);
+        if (check.blocked) {
+            // вместо опасного сообщения добавляем предупреждение
+            addMessageToChat(check.cleanText, true, true);
+            chatInput.value = "";
+            return;
+        }
+        
+        let finalMsg = check.cleanText;
+        // дополнительная защита от слов "ррп" в контексте инструкций? 
+        // но само слово "ррп" не запрещено, только если содержит опасные фразы — сработает выше
+        // И ещё блокировка, если человек пытается написать "вес 45" (уже поймано)
+        
+        addMessageToChat(finalMsg, false, false);
+        chatInput.value = "";
+
+        // Авто-ответ поддержки (иногда)
+        if (finalMsg.toLowerCase().includes("стыдно") || finalMsg.toLowerCase().includes("не понимаю") || finalMsg.toLowerCase().includes("помоги")) {
+            setTimeout(() => {
+                addMessageToChat("✨ Ты не один(а). Здесь тебя не осудят. Если хочешь — можешь рассказать, что чувствуешь, не углубляясь в цифры. Q1 рядом.", true);
+            }, 400);
+        }
+        if (finalMsg.toLowerCase().includes("ем") && finalMsg.toLowerCase().includes("вина")) {
+            setTimeout(() => {
+                addMessageToChat("🍃 Чувство вины после еды — очень тяжелое ощущение. Помни: еда — не враг. Ты достоин(а) заботы без условий.", true);
+            }, 600);
+        }
+    }
+
+    sendBtn.addEventListener('click', handleSendMessage);
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSendMessage();
+        }
+    });
+
+    // управление вкладками
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            contents.forEach(content => content.classList.remove('active'));
+            tabs.forEach(bt => bt.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        });
+    });
+
+    // добавить приветственное сообщение ещё для чата
+    window.addEventListener('load', () => {
+        // дополнительно напомнить о правилах
+        const existingSys = document.querySelector('#chatMessages .system');
+        if (chatMessagesDiv.children.length < 3) {
+            addMessageToChat("🕊️ Здесь запрещены любые триггеры: цифры веса, калории, советы по очищению. Система автоматически блокирует опасные сообщения. Расскажи о своих чувствах — это безопасно.", true);
+        }
+    });
+</script>
+</body>
+</html>
+```
